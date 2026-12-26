@@ -38,11 +38,11 @@ class BukuFactory extends Factory
 
         return [
             'kategori_id' => $kategori->id,
-            'kode_buku' => $this->faker->unique()->bothify('#?#?#-#?#?-?##?-#?#?'),
+            'kode_buku' => strtoupper(fake()->unique()->bothify('#?#?#-#?#?-?##?-#?#?')),
             'judul' =>  fake()->randomElement($judul[$kategori->id]),
             'tahun_terbit' => $this->faker->numberBetween(2000, 2026),
             'stok' => $this->faker->numberBetween(10, 100),
-            'rak' => 'Rak ' . fake()->randomElement(['A', 'B', 'C', 'D'])
+            'rak' => 'Rak ' . fake()->randomElement(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'])
         ];
     }
 }

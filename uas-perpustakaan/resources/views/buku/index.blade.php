@@ -1,8 +1,41 @@
 @extends('layouts.app')
-@section('title', 'Daftar Buku')
+
+@section('title', 'Data Mahasiswa')
+
 @section('content')
+
 <h3>{{ $judul }}</h3>
-<table border="1" cellpadding="8" cellspacing="0">
+
+@if (session('success'))
+<div class="alert alert-success alert-dismissible fade show" role="alert">
+    {{ session('success') }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+@endif
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <form method="GET" action="{{ route('buku.index') }}" class="d-flex" role="search">
+
+            <input type="text" name="search" value="{{ $search }}"
+                class="form-control me-2" placeholder="Cari kode buku, kategori, atau judul...">
+
+            <button type="submit" class="btn btn-primary">Cari</button>
+
+            @if ($search)
+            <a href="{{ route('buku.index') }}" class="btn btn-secondary ms-2">Reset</a>
+            @endif
+
+        </form>
+    </div>
+
+    <div class="col-md-6 text-end">
+        <a href="{{ route('buku.create') }}" class="btn btn-success">+ Tambah Buku</a>
+    </div>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
     <thead>
         <tr>
             <th>No</th>
@@ -21,14 +54,13 @@
             <td>{{ $loop->iteration }}</td>
             <td>{{ $b['kode_buku'] }}</td>
             <td>{{ $b['judul'] }}</td>
-            <td>{{ $b['nama_kategori'] }}</td>
+            <td>{{ $b->kategori->nama_kategori }}</td>
             <td>{{ $b['tahun_terbit'] }}</td>
             <td>{{ $b['stok'] }}</td>
             <td>{{ $b['rak'] }}</td>
 
             <td>
-                <a href="{{ route('buku.show', $b['kode_buku'])
-}}">Detail</a>
+                <a href="{{route('buku.show', $b->id)}}">Detail</a>
             </td>
         </tr>
         @endforeach
