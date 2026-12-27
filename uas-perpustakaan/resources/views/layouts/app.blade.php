@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+
 <body>
 
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
@@ -26,20 +28,32 @@
                 </a>
             </div>
 
-                @auth
-                    <div class="navbar-nav ms-auto align-items-center">
-                        <span class="navbar-text me-3">
-                            {{ auth()->user()->name }}
-                        </span>
+            @auth
+            <div class="navbar-nav ms-auto align-items-center">
+                <span class="navbar-text me-3">{{ auth()->user()->name }}</span>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                    
+                </form>
+                
+            </div>
+            @endauth
 
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="btn btn-outline-light btn-sm">
-                                Logout
-                            </button>
-                        </form>
-                    </div>
-                @endauth
+            @auth
+            <div class="navbar-nav ms-auto align-items-center">
+                <span class="navbar-text me-3">
+                    {{ auth()->user()->name }}
+                </span>
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-light btn-sm">
+                        Logout
+                    </button>
+                </form>
+            </div>
+            @endauth
 
         </div>
     </nav>
@@ -58,4 +72,5 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
+
 </html>

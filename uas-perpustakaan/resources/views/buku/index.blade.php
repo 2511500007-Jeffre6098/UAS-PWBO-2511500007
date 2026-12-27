@@ -60,7 +60,13 @@
             <td>{{ $b['rak'] }}</td>
 
             <td>
-                <a href="{{route('buku.show', $b->id)}}">Detail</a>
+                <a href="{{route('buku.show', $b->id)}}" class="btn btn-sm btn-info">Detail</a>
+                <a href="{{ route('buku.edit', $b->id) }}" class="btn btn-sm btn-warning">Edit</a>
+                <form method="POST" action="{{ route('buku.destroy', $b->id) }}"
+                class="d-inline" onsubmit="return confirm('Hapus {{ $b->judul }}?')">
+                 @csrf
+                 @method('DELETE')
+                 <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
             </td>
         </tr>
         @endforeach
